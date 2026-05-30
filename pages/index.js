@@ -1,44 +1,61 @@
-import Link from 'next/link'
-import Layout from '../components/Layout'
+import BELayout from '../components/BELayout';
+import Hero from '../components/home/Hero';
+import TrendingSection from '../components/home/TrendingSection';
+import WeeklyHighlight from '../components/home/WeeklyHighlight';
+import FeaturedCreator from '../components/home/FeaturedCreator';
+import EventsSection from '../components/home/EventsSection';
+import NeighborhoodSection from '../components/home/NeighborhoodSection';
+import SecretTelAviv from '../components/home/SecretTelAviv';
+import { Sparkles } from 'lucide-react';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <Layout title="RingMatch">
-      <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-10">
+    <BELayout>
+      <Hero />
+      <TrendingSection />
+      <WeeklyHighlight />
+      <FeaturedCreator />
+      <EventsSection />
+      <NeighborhoodSection />
+      <SecretTelAviv />
+      <NewsletterBanner />
+    </BELayout>
+  );
+}
 
-        {/* Hero */}
-        <div className="space-y-4">
-          <div className="text-5xl mb-2">💍</div>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-gray-900 leading-tight">
-            Find the Perfect<br />Engagement Ring
-          </h1>
-          <p className="text-gray-500 text-lg max-w-md mx-auto leading-relaxed">
-            She saves her dream ring. He finds it — without ruining the surprise.
-          </p>
+function NewsletterBanner() {
+  return (
+    <section className="py-20 lg:py-28" style={{ background: '#0D1B2A' }}>
+      <div className="max-w-3xl mx-auto px-5 lg:px-10 text-center">
+        <div className="flex items-center justify-center gap-3 mb-5">
+          <div className="be-divider" />
+          <span className="text-base" style={{ color: '#C4A265' }}>✦</span>
+          <div className="be-divider" />
         </div>
-
-        {/* CTA cards */}
-        <div className="grid sm:grid-cols-2 gap-4 text-left">
-          <Link href="/create" className="group block bg-white border border-gray-200 hover:border-gold-300 hover:shadow-md rounded-2xl p-6 transition-all duration-200">
-            <div className="text-2xl mb-3">✨</div>
-            <h2 className="font-semibold text-gray-900 mb-1 group-hover:text-gold-700 transition-colors">Save Your Dream Ring</h2>
-            <p className="text-sm text-gray-500">Tell us exactly what you love — size, style, metal, and more.</p>
-            <p className="mt-4 text-sm text-gold-600 font-medium">Get started →</p>
-          </Link>
-
-          <Link href="/find" className="group block bg-white border border-gray-200 hover:border-gold-300 hover:shadow-md rounded-2xl p-6 transition-all duration-200">
-            <div className="text-2xl mb-3">🔍</div>
-            <h2 className="font-semibold text-gray-900 mb-1 group-hover:text-gold-700 transition-colors">Find Her Preferences</h2>
-            <p className="text-sm text-gray-500">Enter her ID to discover exactly what she has in mind.</p>
-            <p className="mt-4 text-sm text-gold-600 font-medium">Search now →</p>
-          </Link>
+        <h2 className="be-display text-4xl md:text-5xl text-be-cream mb-5">
+          The Weekly Edit,
+          <br />
+          <span className="be-text-gold">delivered Friday morning.</span>
+        </h2>
+        <p className="text-sm text-be-muted leading-relaxed mb-8 max-w-md mx-auto">
+          Three new places, one hidden gem, and the weekend guide — sent at 8am every Friday.
+          For Boulevard residents only.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 max-w-sm mx-auto">
+          <input
+            type="email"
+            placeholder="Your email address"
+            className="flex-1 admin-input text-center sm:text-left"
+          />
+          <button className="be-btn-primary flex-shrink-0">
+            <Sparkles size={13} />
+            Subscribe
+          </button>
         </div>
-
-        {/* Tagline */}
-        <p className="text-xs text-gray-400 tracking-wide">
-          Private &bull; Simple &bull; No account needed
+        <p className="text-xs text-be-muted mt-4" style={{ opacity: 0.5 }}>
+          Boulevard residents only. No spam, ever.
         </p>
       </div>
-    </Layout>
-  )
+    </section>
+  );
 }
