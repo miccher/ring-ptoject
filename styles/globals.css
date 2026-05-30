@@ -1,47 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
+/* ─── Base ─────────────────────────────────────────────────────────────── */
 
-  body {
-    @apply bg-white text-gray-900;
-  }
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer components {
-  .btn-primary {
-    @apply bg-gold-500 hover:bg-gold-600 active:bg-gold-700
-           text-white font-medium
-           px-6 py-3 rounded-full
-           transition-colors duration-200
-           disabled:opacity-50 disabled:cursor-not-allowed;
-  }
+body {
+  background-color: #0D1B2A;
+  color: #F5F0E8;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
 
-  .btn-secondary {
-    @apply border border-gold-400 hover:bg-gold-50 active:bg-gold-100
-           text-gold-700 font-medium
-           px-6 py-3 rounded-full
-           transition-colors duration-200;
-  }
+/* ─── Leaflet overrides ─────────────────────────────────────────────────── */
 
-  .input-field {
-    @apply w-full border border-gray-200 rounded-xl px-4 py-3
-           text-gray-900 placeholder-gray-400
-           focus:outline-none focus:ring-2 focus:ring-gold-300 focus:border-transparent
-           transition duration-200;
-  }
+.leaflet-container {
+  background: #060E1A !important;
+  font-family: 'Inter', sans-serif !important;
+}
 
-  .section-label {
-    @apply block text-xs font-semibold uppercase tracking-widest text-gray-500 mb-2;
-  }
+.leaflet-control-attribution {
+  background: rgba(6,14,26,0.8) !important;
+  color: rgba(245,240,232,0.4) !important;
+  font-size: 10px !important;
+  border-radius: 4px 0 0 0 !important;
+}
 
-  .tag {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-sm
-           bg-gold-50 text-gold-700 border border-gold-200;
-  }
+.leaflet-control-attribution a {
+  color: rgba(196,162,101,0.6) !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(196,162,101,0.25) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(13,27,42,0.95) !important;
+  color: #C4A265 !important;
+  border-bottom: 1px solid rgba(196,162,101,0.15) !important;
+  transition: background 0.2s;
+  line-height: 30px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(20,34,53,1) !important;
+  color: #D4B577 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgba(13,27,42,0.97) !important;
+  border: 1px solid rgba(196,162,101,0.2) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(13,27,42,0.97) !important;
+}
+
+.leaflet-popup-content {
+  color: #F5F0E8 !important;
+  font-family: 'Inter', sans-serif !important;
+  margin: 0 !important;
+}
+
+.leaflet-popup-close-button {
+  color: rgba(196,162,101,0.6) !important;
+  font-size: 18px !important;
+  padding: 6px 8px !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #C4A265 !important;
+  background: transparent !important;
+}
+
+/* Custom map marker */
+.be-marker-wrap {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  cursor: pointer;
+}
+
+.be-marker-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.8);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.be-marker-wrap:hover .be-marker-dot {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+.be-marker-ring {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.25;
+  animation: markerRing 2s ease-in-out infinite;
+}
+
+@keyframes markerRing {
+  0%, 100% { transform: scale(0.85); opacity: 0.25; }
+  50%       { transform: scale(1.1);  opacity: 0.1; }
+}
+
+/* ─── Typography ────────────────────────────────────────────────────────── */
+
+.be-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.be-headline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.be-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar        { width: 5px; height: 5px; }
+::-webkit-scrollbar-track  { background: #060E1A; }
+::-webkit-scrollbar-thumb  { background: rgba(196,162,101,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(196,162,101,0.55); }
+
+/* ─── Gold divider ──────────────────────────────────────────────────────── */
+
+.be-divider {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C4A265, transparent);
+}
+
+.be-divider-full {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(196,162,101,0.4), transparent);
+}
+
+/* ─── Card hover ────────────────────────────────────────────────────────── */
+
+.be-card {
+  transition: transform 0.35s cubic-bezier(0.25,0.1,0.25,1),
+              box-shadow 0.35s cubic-bezier(0.25,0.1,0.25,1);
+}
+
+.be-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 52px rgba(0,0,0,0.5), 0 0 20px rgba(196,162,101,0.08);
+}
+
+/* ─── Glass morphism ────────────────────────────────────────────────────── */
+
+.be-glass {
+  background: rgba(13,27,42,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(196,162,101,0.12);
+}
+
+.be-glass-light {
+  background: rgba(245,240,232,0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245,240,232,0.08);
+}
+
+/* ─── Image overlay ─────────────────────────────────────────────────────── */
+
+.be-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(6,14,26,0.05) 0%,
+    rgba(6,14,26,0.15) 50%,
+    rgba(6,14,26,0.88) 100%);
+}
+
+/* ─── Gradient text ─────────────────────────────────────────────────────── */
+
+.be-text-gold {
+  background: linear-gradient(135deg, #C4A265, #D4B577, #A8895A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
+
+.be-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  background: linear-gradient(135deg, #C4A265, #D4B577);
+  color: #060E1A;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.be-btn-primary:hover {
+  background: linear-gradient(135deg, #D4B577, #E4C587);
+  box-shadow: 0 0 28px rgba(196,162,101,0.45);
+  transform: translateY(-1px);
+}
+
+.be-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 30px;
+  background: transparent;
+  color: #C4A265;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid rgba(196,162,101,0.45);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.be-btn-outline:hover {
+  background: rgba(196,162,101,0.08);
+  border-color: #C4A265;
+  box-shadow: 0 0 18px rgba(196,162,101,0.2);
+}
+
+/* ─── Tag pill ──────────────────────────────────────────────────────────── */
+
+.be-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: rgba(196,162,101,0.1);
+  border: 1px solid rgba(196,162,101,0.2);
+  border-radius: 100px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #C4A265;
+  white-space: nowrap;
+}
+
+/* ─── Story card format ──────────────────────────────────────────────────── */
+
+.story-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+  aspect-ratio: 9/16;
+}
+
+/* ─── Admin input ────────────────────────────────────────────────────────── */
+
+.admin-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(196,162,101,0.2);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: #F5F0E8;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.admin-input:focus {
+  border-color: rgba(196,162,101,0.5);
+}
+
+.admin-input::placeholder {
+  color: rgba(245,240,232,0.3);
+}
+
+/* ─── Horizontal scroll ──────────────────────────────────────────────────── */
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scroll-x::-webkit-scrollbar { display: none; }
+
+/* ─── Line clamp ─────────────────────────────────────────────────────────── */
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Nav active link ────────────────────────────────────────────────────── */
+
+.nav-link {
+  position: relative;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.65);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #C4A265;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #F5F0E8;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ─── Shimmer loader ─────────────────────────────────────────────────────── */
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(196,162,101,0.05) 0%, rgba(196,162,101,0.12) 50%, rgba(196,162,101,0.05) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
 }
